@@ -53,16 +53,51 @@ export default async function AdminDashboard() {
   }));
 
   const stats = [
-    { label: 'Total Students', value: studentCount || 0, icon: Users, color: 'text-indigo-400', bg: 'bg-indigo-900/30' },
-    { label: 'Total Subjects', value: subjectCount || 0, icon: BookOpen, color: 'text-purple-400', bg: 'bg-purple-900/30' },
-    { label: 'Results Published', value: publishedCount || 0, icon: CheckCircle, color: 'text-emerald-400', bg: 'bg-emerald-900/30' },
+    { 
+      label: 'Total Students', 
+      value: studentCount || 0, 
+      icon: Users, 
+      color: 'text-white', 
+      bg: 'bg-gradient-to-tr from-[#03045E] to-[#023E8A]', 
+      border: 'border-t-4 border-[#03045E]' 
+    },
+    { 
+      label: 'Total Subjects', 
+      value: subjectCount || 0, 
+      icon: BookOpen, 
+      color: 'text-white', 
+      bg: 'bg-gradient-to-tr from-[#023E8A] to-[#0077B6]', 
+      border: 'border-t-4 border-[#023E8A]' 
+    },
+    { 
+      label: 'Results Published', 
+      value: publishedCount || 0, 
+      icon: CheckCircle, 
+      color: 'text-white', 
+      bg: 'bg-gradient-to-tr from-[#0077B6] to-[#00B4D8]', 
+      border: 'border-t-4 border-[#0077B6]' 
+    },
   ];
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">Admin Dashboard</h1>
-        <p className="text-gray-500 dark:text-slate-400 mt-1">Welcome back. Here is an overview of your portal.</p>
+      {/* Hero Welcome Banner with Client Gradient */}
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#03045E] via-[#023E8A] to-[#0077B6] p-6 md:p-8 text-white shadow-xl">
+        <div className="relative z-10">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-md text-[#CAF0F8] mb-3">
+            <span className="w-2 h-2 rounded-full bg-[#00B4D8] animate-pulse"></span>
+            Gurukul Vidyapeeth Result Administration
+          </div>
+          <h1 className="text-2xl md:text-3xl font-black tracking-tight text-white">
+            Admin Management Dashboard
+          </h1>
+          <p className="text-[#CAF0F8]/90 text-sm mt-1 max-w-xl">
+            Welcome back. Monitor exam performance metrics, manage students, inspect import logs, and generate verified marksheets.
+          </p>
+        </div>
+        {/* Subtle Ambient Shapes */}
+        <div className="absolute -right-8 -bottom-10 w-48 h-48 bg-[#00B4D8]/20 rounded-full blur-2xl pointer-events-none"></div>
+        <div className="absolute right-32 -top-8 w-36 h-36 bg-[#48CAE4]/25 rounded-full blur-xl pointer-events-none"></div>
       </div>
       
       {/* Stats Grid */}
@@ -70,13 +105,13 @@ export default async function AdminDashboard() {
         {stats.map((stat, idx) => {
           const Icon = stat.icon;
           return (
-            <div key={idx} className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+            <div key={idx} className={`bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-100 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all relative overflow-hidden group ${stat.border}`}>
               <div className="flex justify-between items-start">
                 <div>
-                  <h3 className="text-sm font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">{stat.label}</h3>
+                  <h3 className="text-xs font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider">{stat.label}</h3>
                   <p className="text-4xl font-black mt-3 text-gray-900 dark:text-white">{stat.value}</p>
                 </div>
-                <div className={`p-3 rounded-xl ${stat.bg}`}>
+                <div className={`p-3.5 rounded-xl shadow-md ${stat.bg}`}>
                   <Icon className={`w-6 h-6 ${stat.color}`} />
                 </div>
               </div>
@@ -97,9 +132,9 @@ export default async function AdminDashboard() {
         <div className="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
           <div className="px-6 py-5 border-b border-gray-100 dark:border-slate-800 flex justify-between items-center">
             <h2 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
-              <Clock className="w-5 h-5 text-gray-400 dark:text-slate-400" /> Recent Imports
+              <Clock className="w-5 h-5 text-[#0077B6] dark:text-[#00B4D8]" /> Recent Imports
             </h2>
-            <Link href="/admin/import-history" className="text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300">View All</Link>
+            <Link href="/admin/import-history" className="text-sm font-semibold text-[#0077B6] dark:text-[#00B4D8] hover:text-[#023E8A] transition-colors">View All</Link>
           </div>
           <div className="flex-1 overflow-auto">
             {recentImports && recentImports.length > 0 ? (
@@ -116,7 +151,7 @@ export default async function AdminDashboard() {
                   {recentImports.map((imp) => (
                     <tr key={imp.id} className="hover:bg-gray-50 dark:hover:bg-slate-800/70">
                       <td className="px-6 py-4 flex items-center gap-3">
-                        <FileType className="w-5 h-5 text-indigo-500 dark:text-indigo-400" />
+                        <FileType className="w-5 h-5 text-[#0077B6] dark:text-[#00B4D8]" />
                         <span className="font-medium text-gray-900 dark:text-slate-100">{imp.file_name}</span>
                       </td>
                       <td className="px-6 py-4 text-gray-600 dark:text-slate-400">{imp.success_rows} / {imp.total_rows}</td>
@@ -145,19 +180,20 @@ export default async function AdminDashboard() {
         </div>
 
         {/* Quick Actions */}
-        <div className="bg-gradient-to-br from-indigo-600 to-purple-700 dark:from-indigo-900 dark:to-indigo-950 rounded-2xl border border-transparent dark:border-indigo-800 shadow-sm p-6 text-white flex flex-col justify-between relative overflow-hidden">
+        <div className="bg-gradient-to-br from-[#03045E] via-[#023E8A] to-[#0077B6] rounded-2xl border border-transparent shadow-xl p-6 text-white flex flex-col justify-between relative overflow-hidden">
           <div className="absolute top-0 right-0 p-4 opacity-10">
-            <UploadCloud className="w-32 h-32 text-white dark:text-indigo-300" />
+            <UploadCloud className="w-32 h-32 text-white" />
           </div>
           <div>
-            <h2 className="text-xl font-bold mb-2 relative z-10 text-white dark:text-indigo-100">Ready for new results?</h2>
-            <p className="text-indigo-100 dark:text-indigo-300 text-sm mb-6 relative z-10 leading-relaxed">
-              Upload your latest CSV file containing student marks to instantly publish them to the portal.
+            <span className="text-xs font-bold uppercase tracking-wider text-[#90E0EF]">Instant Publish</span>
+            <h2 className="text-xl font-bold mt-1 mb-2 relative z-10 text-white">Ready for new results?</h2>
+            <p className="text-[#CAF0F8]/90 text-sm mb-6 relative z-10 leading-relaxed">
+              Upload your latest CSV file containing student marks to instantly publish them to the student portal.
             </p>
           </div>
           <Link 
             href="/admin/csv-upload" 
-            className="w-full bg-white text-indigo-600 hover:bg-gray-50 dark:bg-indigo-600 dark:text-white dark:hover:bg-indigo-500 font-bold py-3 px-4 rounded-xl text-center transition-colors relative z-10 shadow-sm"
+            className="w-full bg-white text-[#023E8A] hover:bg-[#CAF0F8] font-bold py-3 px-4 rounded-xl text-center transition-all relative z-10 shadow-md hover:shadow-lg"
           >
             Import New CSV
           </Link>

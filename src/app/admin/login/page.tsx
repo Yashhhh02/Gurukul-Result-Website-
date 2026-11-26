@@ -69,7 +69,7 @@ export default function AdminLogin() {
       <div className="w-full max-w-6xl bg-white rounded-3xl shadow-2xl flex flex-col md:flex-row overflow-hidden relative z-10">
         
         {/* Left Panel */}
-        <div className="w-full md:w-[45%] bg-[#002a5c] relative flex flex-col pt-8 pb-6 px-6 md:px-10 z-10 overflow-hidden min-h-[500px]">
+        <div className="w-full md:w-[45%] bg-gradient-to-br from-[#03045E] via-[#023E8A] to-[#0077B6] relative flex flex-col pt-8 pb-6 px-6 md:px-10 z-10 overflow-hidden min-h-[500px]">
           
           {/* Decorative dots/circles top-left */}
           <div className="absolute top-4 left-4 grid grid-cols-4 gap-2 opacity-20">
@@ -80,10 +80,11 @@ export default function AdminLogin() {
 
           <div className="flex flex-col items-center text-center z-10 mt-2">
             <div className="w-20 h-20 mb-3 relative flex items-center justify-center">
-              <Shield className="w-20 h-20 text-yellow-500 absolute" />
-              <div className="bg-white p-2 rounded-md z-10 relative mt-1.5 shadow-sm">
-                <GraduationCap className="w-6 h-6 text-[#002a5c]" />
-              </div>
+              <img 
+                src="/gurukul-logo.png" 
+                alt="Gurukul Vidyapeeth Logo" 
+                className="w-20 h-20 object-contain drop-shadow-md"
+              />
             </div>
             <p className="text-yellow-500 text-[10px] font-bold tracking-[0.2em] mb-1">— ESTD 2001 —</p>
             <h1 className="text-3xl md:text-4xl font-bold text-white mb-1 font-serif tracking-wide">GURUKUL</h1>
@@ -211,7 +212,7 @@ export default function AdminLogin() {
             {/* Submit Button */}
             <Button 
               type="submit" 
-              className="w-full h-12 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-lg shadow-indigo-500/30 transition-all active:scale-[0.98] mt-1"
+              className="w-full h-12 rounded-xl bg-gradient-to-r from-[#03045E] via-[#023E8A] to-[#0077B6] hover:from-[#023E8A] hover:to-[#0096C7] text-white font-bold text-sm shadow-lg shadow-[#0077B6]/30 transition-all active:scale-[0.98] mt-1 cursor-pointer"
               disabled={isLoading}
             >
               {isLoading ? (

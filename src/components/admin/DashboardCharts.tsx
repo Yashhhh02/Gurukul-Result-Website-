@@ -16,7 +16,7 @@ export default function DashboardCharts({
   
   useEffect(() => setMounted(true), []);
 
-  const COLORS = ['#10b981', '#ef4444', '#f59e0b', '#6366f1']; // Emerald, Red, Amber, Indigo
+  const COLORS = ['#0077B6', '#ef4444', '#00B4D8', '#023E8A', '#03045E'];
   
   const isDark = mounted && resolvedTheme === 'dark';
   const tooltipBg = isDark ? '#0f172a' : '#ffffff';
@@ -66,6 +66,13 @@ export default function DashboardCharts({
         <div className="flex-1 min-h-[250px]">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={barData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+              <defs>
+                <linearGradient id="oceanBlueGradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#00B4D8" />
+                  <stop offset="60%" stopColor="#0077B6" />
+                  <stop offset="100%" stopColor="#023E8A" />
+                </linearGradient>
+              </defs>
               <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
               <XAxis dataKey="grade" stroke={axisColor} tick={{ fill: axisColor }} axisLine={false} tickLine={false} />
               <YAxis stroke={axisColor} tick={{ fill: axisColor }} axisLine={false} tickLine={false} allowDecimals={false} />
@@ -74,7 +81,7 @@ export default function DashboardCharts({
                 contentStyle={{ backgroundColor: tooltipBg, borderColor: tooltipBorder, color: tooltipText, borderRadius: '8px' }}
                 itemStyle={{ color: tooltipText }}
               />
-              <Bar dataKey="students" fill="#6366f1" radius={[4, 4, 0, 0]} barSize={40} />
+              <Bar dataKey="students" fill="url(#oceanBlueGradient)" radius={[6, 6, 0, 0]} barSize={40} />
             </BarChart>
           </ResponsiveContainer>
         </div>

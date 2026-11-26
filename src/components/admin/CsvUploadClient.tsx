@@ -319,7 +319,7 @@ export default function CsvUploadClient() {
                 <button 
                   onClick={activeTab === 'college-results' ? processRawExcel : processFile}
                   disabled={isUploading}
-                  className="px-6 py-2 text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg flex items-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
+                  className="px-6 py-2.5 text-sm font-bold text-white bg-gradient-to-r from-[#03045E] via-[#023E8A] to-[#0077B6] hover:from-[#023E8A] hover:to-[#0096C7] rounded-xl flex items-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-md cursor-pointer"
                 >
                   {isUploading ? (
                     <><Loader2 className="w-4 h-4 animate-spin" /> Processing...</>

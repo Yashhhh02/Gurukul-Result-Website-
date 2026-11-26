@@ -223,46 +223,46 @@ export default async function ResultPage() {
         {/* ═══════════════════════════════════════════════════
             HEADER
         ═══════════════════════════════════════════════════ */}
-        <div style={{ borderBottom: '1.5px solid #8B0000', padding: '6px 12px 5px' }}>
+        <div style={{ borderBottom: '1.5px solid #8B0000', padding: '4px 10px 3px' }}>
 
           {/* Row 1: Logo + College Name + Tagline */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             {/* Logo + Tagline */}
             <div className="flex-shrink-0 flex flex-col items-center">
               {schoolSettings.logo_url ? (
-                <img src={schoolSettings.logo_url} alt="College Logo" style={{ width: '70px', height: '70px', objectFit: 'contain' }} />
+                <img src={schoolSettings.logo_url} alt="College Logo" style={{ width: '58px', height: '58px', objectFit: 'contain' }} />
               ) : (
                 <div
                   style={{
-                    width: '70px', height: '70px', borderRadius: '50%',
+                    width: '58px', height: '58px', borderRadius: '50%',
                     background: 'radial-gradient(circle, #FCD34D 0%, #F59E0B 40%, #B45309 70%, #8B0000 100%)',
                     border: '2px solid #8B0000',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    lineHeight: '1.2', padding: '6px'
+                    lineHeight: '1.2', padding: '4px'
                   }}
                 >
-                  <span style={{ fontSize: '8px', fontWeight: 'bold', color: '#000', textAlign: 'center' }}>
+                  <span style={{ fontSize: '7px', fontWeight: 'bold', color: '#000', textAlign: 'center' }}>
                     GURUKUL<br/>VIDYAPEETH
                   </span>
                 </div>
               )}
-              <p style={{ fontSize: '8px', color: '#8B0000', fontWeight: '700', textAlign: 'center', marginTop: '4px' }}>
+              <p style={{ fontSize: '7px', color: '#8B0000', fontWeight: '700', textAlign: 'center', marginTop: '2px' }}>
                 ॥ {schoolSettings.tagline} ॥
               </p>
             </div>
 
             {/* College Text */}
             <div className="flex-1 text-center flex flex-col justify-center">
-              <p style={{ fontSize: '12px', fontWeight: '700', color: '#8B0000', marginBottom: '2px', fontStyle: 'italic', letterSpacing: '0.5px' }}>
+              <p style={{ fontSize: '10px', fontWeight: '700', color: '#8B0000', marginBottom: '1px', fontStyle: 'italic', letterSpacing: '0.5px' }}>
                 {schoolSettings.trust_name}
               </p>
               <h1 style={{ 
-                fontSize: '34px', 
+                fontSize: '26px', 
                 fontWeight: '900', 
                 color: '#8B0000', 
                 lineHeight: 1.1, 
-                marginBottom: '4px', 
-                letterSpacing: '8px',
+                marginBottom: '2px', 
+                letterSpacing: '5px',
                 fontFamily: '"Times New Roman", Times, serif',
                 textTransform: 'uppercase',
                 width: '100%',
@@ -270,59 +270,59 @@ export default async function ResultPage() {
               }}>
                 {schoolSettings.school_name}
               </h1>
-              <p style={{ fontSize: '15px', fontWeight: '700', color: '#8B0000', marginBottom: '2px', letterSpacing: '4px', width: '100%', textAlign: 'center' }}>
+              <p style={{ fontSize: '13px', fontWeight: '700', color: '#8B0000', marginBottom: '1px', letterSpacing: '3px', width: '100%', textAlign: 'center' }}>
                 ENGLISH HIGH SCHOOL &amp; JR. COLLEGE
               </p>
-              <p style={{ fontSize: '14px', fontWeight: '700', color: '#8B0000', margin: '0', letterSpacing: '2px' }}>
+              <p style={{ fontSize: '12px', fontWeight: '700', color: '#8B0000', margin: '0', letterSpacing: '1.5px' }}>
                 {schoolSettings.board_name}
               </p>
             </div>
 
             {/* Top-right: QR Code */}
             <div className="flex-shrink-0 flex flex-col items-center gap-1">
-              <div style={{ padding: '3px', border: '1px solid #ccc', borderRadius: '4px', display: 'inline-block' }}>
-                <QRCode value={verifyUrl} size={52} />
+              <div style={{ padding: '2px', border: '1px solid #ccc', borderRadius: '4px', display: 'inline-block' }}>
+                <QRCode value={verifyUrl} size={42} />
               </div>
-              <p style={{ fontSize: '7px', color: '#555', letterSpacing: '0.5px', textAlign: 'center', fontWeight: '700' }}>SCAN TO VERIFY</p>
+              <p style={{ fontSize: '6.5px', color: '#555', letterSpacing: '0.5px', textAlign: 'center', fontWeight: '700' }}>SCAN TO VERIFY</p>
             </div>
           </div>
 
           {/* Row 3: Affiliation + Index No */}
-          <div style={{ position: 'relative', display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: '2px', paddingTop: '2px', borderTop: '1px solid #8B0000' }}>
-            <p style={{ fontSize: '9px', fontWeight: '700', color: '#000', textAlign: 'center' }}>
+          <div style={{ position: 'relative', display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: '2px', paddingTop: '1px', borderTop: '1px solid #8B0000' }}>
+            <p style={{ fontSize: '8px', fontWeight: '700', color: '#000', textAlign: 'center', margin: 0 }}>
               {schoolSettings.college_type} / {schoolSettings.affiliation_number}
             </p>
-            <p style={{ position: 'absolute', right: '0', fontSize: '9px', fontWeight: '800', color: '#8B0000' }}>
+            <p style={{ position: 'absolute', right: '0', fontSize: '8px', fontWeight: '800', color: '#8B0000', margin: 0 }}>
               INDEX NO. {schoolSettings.index_number}
             </p>
           </div>
 
           {/* Row 4: Address */}
-          <div style={{ textAlign: 'center', marginTop: '2px', paddingTop: '2px', borderTop: '1px solid #ccc' }}>
-            <p style={{ fontSize: '8px', color: '#222', fontWeight: '600' }}>
+          <div style={{ textAlign: 'center', marginTop: '1px', paddingTop: '1px', borderTop: '1px solid #ccc' }}>
+            <p style={{ fontSize: '7.5px', color: '#222', fontWeight: '600', margin: 0 }}>
               {schoolSettings.address_line1}, {schoolSettings.city}-{schoolSettings.pincode}.&nbsp;Mob.: {schoolSettings.contact_phone}
             </p>
-            <p style={{ fontSize: '8px', color: '#222' }}>
+            <p style={{ fontSize: '7.5px', color: '#222', margin: 0 }}>
               Email: {schoolSettings.contact_email}&nbsp;&nbsp;Website: {schoolSettings.website}
             </p>
           </div>
         </div>
 
         {/* ── MARK SHEET title bar ── */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1.5px solid #8B0000', borderBottom: '1.5px solid #8B0000', padding: '3px 0', marginBottom: '4px' }}>
-          <h2 style={{ fontSize: '11px', fontWeight: '800', margin: 0, color: '#8B0000', textTransform: 'uppercase', minWidth: '150px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1.5px solid #8B0000', borderBottom: '1.5px solid #8B0000', padding: '2px 0', marginBottom: '3px' }}>
+          <h2 style={{ fontSize: '10px', fontWeight: '800', margin: 0, color: '#8B0000', textTransform: 'uppercase', minWidth: '150px' }}>
             STATEMENT OF MARKS
           </h2>
           <div style={{ textAlign: 'center' }}>
-            <p style={{ fontSize: '14px', fontWeight: '900', color: '#8B0000', letterSpacing: '6px', textTransform: 'uppercase', margin: 0, fontFamily: 'Arial, Helvetica, sans-serif' }}>
+            <p style={{ fontSize: '13px', fontWeight: '900', color: '#8B0000', letterSpacing: '5px', textTransform: 'uppercase', margin: 0, fontFamily: 'Arial, Helvetica, sans-serif' }}>
               MARK SHEET
             </p>
-            <p style={{ fontSize: '12px', fontWeight: '900', color: '#000', margin: '2px 0 0', fontFamily: 'Arial, Helvetica, sans-serif' }}>
+            <p style={{ fontSize: '11px', fontWeight: '900', color: '#000', margin: '1px 0 0', fontFamily: 'Arial, Helvetica, sans-serif' }}>
               {studentData.academic_session || schoolSettings.current_session || '2025-2026'}
             </p>
           </div>
           <div style={{ minWidth: '150px', display: 'flex', justifyContent: 'flex-end' }}>
-            <div style={{ fontSize: '9px', fontWeight: '700', color: '#222', backgroundColor: '#f0f0f0', padding: '1px 7px', borderRadius: '10px', border: '1px solid #ddd', whiteSpace: 'nowrap' }}>
+            <div style={{ fontSize: '8px', fontWeight: '700', color: '#222', backgroundColor: '#f0f0f0', padding: '1px 6px', borderRadius: '10px', border: '1px solid #ddd', whiteSpace: 'nowrap' }}>
               ACADEMIC SESSION: {studentData.academic_session || schoolSettings.current_session || '2025-2026'}
             </div>
           </div>
@@ -331,28 +331,28 @@ export default async function ResultPage() {
         {/* ═══════════════════════════════════════════════════
             STUDENT INFO TABLE
         ═══════════════════════════════════════════════════ */}
-        <div style={{ padding: '0 8px', marginTop: '4px' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '9px' }}>
+        <div style={{ padding: '0 8px', marginTop: '2px' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '8px' }}>
             <thead>
               <tr style={{ backgroundColor: '#f5f5f5' }}>
-                <th style={{ border: '1px solid #555', padding: '2px 4px', textAlign: 'center', fontWeight: '700', whiteSpace: 'nowrap' }}>UNIQUE ID</th>
-                <th style={{ border: '1px solid #555', padding: '2px 4px', textAlign: 'center', fontWeight: '700', whiteSpace: 'nowrap' }}>STD - DIV</th>
-                <th style={{ border: '1px solid #555', padding: '2px 4px', textAlign: 'center', fontWeight: '700', whiteSpace: 'nowrap' }}>STREAM</th>
-                <th style={{ border: '1px solid #555', padding: '2px 4px', textAlign: 'center', fontWeight: '700', whiteSpace: 'nowrap' }}>ROLL NO</th>
-                <th style={{ border: '1px solid #555', padding: '2px 4px', textAlign: 'center', fontWeight: '700' }}>STUDENT'S NAME</th>
-                <th style={{ border: '1px solid #555', padding: '2px 4px', textAlign: 'center', fontWeight: '700', whiteSpace: 'nowrap' }}>DATE OF BIRTH</th>
-                <th style={{ border: '1px solid #555', padding: '2px 4px', textAlign: 'center', fontWeight: '700', whiteSpace: 'nowrap' }}>GR NO.</th>
+                <th style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700', whiteSpace: 'nowrap' }}>UNIQUE ID</th>
+                <th style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700', whiteSpace: 'nowrap' }}>STD - DIV</th>
+                <th style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700', whiteSpace: 'nowrap' }}>STREAM</th>
+                <th style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700', whiteSpace: 'nowrap' }}>ROLL NO</th>
+                <th style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700' }}>STUDENT'S NAME</th>
+                <th style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700', whiteSpace: 'nowrap' }}>DATE OF BIRTH</th>
+                <th style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700', whiteSpace: 'nowrap' }}>GR NO.</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td style={{ border: '1px solid #555', padding: '3px 4px', textAlign: 'center', fontWeight: '600' }}>{studentData.unique_id || '—'}</td>
-                <td style={{ border: '1px solid #555', padding: '3px 4px', textAlign: 'center', fontWeight: '600' }}>{studentData.class} {studentData.division}</td>
-                <td style={{ border: '1px solid #555', padding: '3px 4px', textAlign: 'center', fontWeight: '600' }}>{studentData.subject_group || '—'}</td>
-                <td style={{ border: '1px solid #555', padding: '3px 4px', textAlign: 'center', fontWeight: '600' }}>{studentData.roll_number || '—'}</td>
-                <td style={{ border: '1px solid #555', padding: '3px 4px', textAlign: 'center', fontWeight: '700', textTransform: 'uppercase' }}>{studentData.student_name}</td>
-                <td style={{ border: '1px solid #555', padding: '3px 4px', textAlign: 'center', fontWeight: '600' }}>{formatDOB(studentData.dob)}</td>
-                <td style={{ border: '1px solid #555', padding: '3px 4px', textAlign: 'center', fontWeight: '600' }}>{studentData.gr_number || '—'}</td>
+                <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '600' }}>{studentData.unique_id || '—'}</td>
+                <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '600' }}>{studentData.class} {studentData.division}</td>
+                <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '600' }}>{studentData.subject_group || '—'}</td>
+                <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '600' }}>{studentData.roll_number || '—'}</td>
+                <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700', textTransform: 'uppercase' }}>{studentData.student_name}</td>
+                <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '600' }}>{formatDOB(studentData.dob)}</td>
+                <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '600' }}>{studentData.gr_number || '—'}</td>
               </tr>
             </tbody>
           </table>
@@ -361,8 +361,8 @@ export default async function ResultPage() {
         {/* ═══════════════════════════════════════════════════
             MARKS TABLE
         ═══════════════════════════════════════════════════ */}
-        <div style={{ padding: '4px 8px 0' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '9px' }}>
+        <div style={{ padding: '2px 8px 0' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '8px' }}>
             {(() => {
               const isCSOrIT = studentData.subject_group === 'CS' || studentData.subject_group === 'IT';
               return (
@@ -370,7 +370,7 @@ export default async function ResultPage() {
             <thead>
               {/* Row 1: Main headers */}
               <tr style={{ backgroundColor: '#f0f0f0' }}>
-                <th rowSpan={isCSOrIT ? 1 : 2} style={{ border: '1px solid #555', padding: '3px 4px', textAlign: 'left', fontWeight: '700', minWidth: '110px' }}>SUBJECTS</th>
+                <th rowSpan={isCSOrIT ? 1 : 2} style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'left', fontWeight: '700', minWidth: '100px' }}>SUBJECTS</th>
                 {isCSOrIT ? (
                   <>
                     <th rowSpan={1} style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700', width: '15%' }}>PRACTICAL<br/>(30/20/50)</th>
@@ -399,24 +399,24 @@ export default async function ResultPage() {
               )}
               {/* Row 3: Max marks row */}
               <tr style={{ backgroundColor: '#fafafa' }}>
-                <td style={{ border: '1px solid #555', padding: '2px 4px', fontWeight: '700', fontSize: '8px', textAlign: 'right', color: '#555' }}>MAX. MARKS →</td>
+                <td style={{ border: '1px solid #555', padding: '1px 3px', fontWeight: '700', fontSize: '7px', textAlign: 'right', color: '#555' }}>MAX. MARKS →</td>
                 {isCSOrIT ? (
                   <>
-                    <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700', fontSize: '8px' }}>—</td>
-                    <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700', fontSize: '8px' }}>—</td>
-                    <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700', fontSize: '8px' }}>100</td>
-                    <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700', fontSize: '8px' }}>—</td>
+                    <td style={{ border: '1px solid #555', padding: '1px 3px', textAlign: 'center', fontWeight: '700', fontSize: '7px' }}>—</td>
+                    <td style={{ border: '1px solid #555', padding: '1px 3px', textAlign: 'center', fontWeight: '700', fontSize: '7px' }}>—</td>
+                    <td style={{ border: '1px solid #555', padding: '1px 3px', textAlign: 'center', fontWeight: '700', fontSize: '7px' }}>100</td>
+                    <td style={{ border: '1px solid #555', padding: '1px 3px', textAlign: 'center', fontWeight: '700', fontSize: '7px' }}>—</td>
                   </>
                 ) : (
                   <>
-                    <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700', fontSize: '8px' }}>50</td>
-                    {!is12th && <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700', fontSize: '8px' }}>100</td>}
-                    <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700', fontSize: '8px' }}>25</td>
-                    <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700', fontSize: '8px' }}>25</td>
-                    <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700', fontSize: '8px' }}>50</td>
-                    <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700', fontSize: '8px' }}>{is12th ? '100' : '200'}</td>
-                    {!is12th && <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700', fontSize: '8px' }}>100</td>}
-                    <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700', fontSize: '8px' }}>—</td>
+                    <td style={{ border: '1px solid #555', padding: '1px 3px', textAlign: 'center', fontWeight: '700', fontSize: '7px' }}>50</td>
+                    {!is12th && <td style={{ border: '1px solid #555', padding: '1px 3px', textAlign: 'center', fontWeight: '700', fontSize: '7px' }}>100</td>}
+                    <td style={{ border: '1px solid #555', padding: '1px 3px', textAlign: 'center', fontWeight: '700', fontSize: '7px' }}>25</td>
+                    <td style={{ border: '1px solid #555', padding: '1px 3px', textAlign: 'center', fontWeight: '700', fontSize: '7px' }}>25</td>
+                    <td style={{ border: '1px solid #555', padding: '1px 3px', textAlign: 'center', fontWeight: '700', fontSize: '7px' }}>50</td>
+                    <td style={{ border: '1px solid #555', padding: '1px 3px', textAlign: 'center', fontWeight: '700', fontSize: '7px' }}>{is12th ? '100' : '200'}</td>
+                    {!is12th && <td style={{ border: '1px solid #555', padding: '1px 3px', textAlign: 'center', fontWeight: '700', fontSize: '7px' }}>100</td>}
+                    <td style={{ border: '1px solid #555', padding: '1px 3px', textAlign: 'center', fontWeight: '700', fontSize: '7px' }}>—</td>
                   </>
                 )}
               </tr>
@@ -439,32 +439,32 @@ export default async function ResultPage() {
 
                 return (
                   <tr key={`numeric-${idx}`} style={{ backgroundColor: idx % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.02)' }}>
-                    <td style={{ border: '1px solid #555', padding: '2px 4px', fontWeight: '600', textTransform: 'uppercase' }}>
+                    <td style={{ border: '1px solid #555', padding: '1.5px 3px', fontWeight: '600', textTransform: 'uppercase' }}>
                       {getSubjectName(sub?.subject_code, sub?.subject_name)}
                     </td>
                     {isCSOrIT ? (
                       <>
-                        <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center' }}>{disp(iTermA)}</td>
-                        <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center' }}>{disp(iiTermB)}</td>
-                        <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700' }}>{disp(Number(iTermA||0) + Number(iiTermB||0))}</td>
-                        <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center' }}>{cond ?? '–'}</td>
+                        <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center' }}>{disp(iTermA)}</td>
+                        <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center' }}>{disp(iiTermB)}</td>
+                        <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center', fontWeight: '700' }}>{disp(Number(iTermA||0) + Number(iiTermB||0))}</td>
+                        <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center' }}>{cond ?? '–'}</td>
                       </>
                     ) : (
                       <>
-                        <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center' }}>{disp(iTermA)}</td>
-                        {!is12th && <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center' }}>{disp(iiTermB)}</td>}
-                        <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center' }}>{disp(ut1)}</td>
-                        <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center' }}>{disp(ut2)}</td>
-                        <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center' }}>{disp(totalC)}</td>
+                        <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center' }}>{disp(iTermA)}</td>
+                        {!is12th && <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center' }}>{disp(iiTermB)}</td>}
+                        <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center' }}>{disp(ut1)}</td>
+                        <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center' }}>{disp(ut2)}</td>
+                        <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center' }}>{disp(totalC)}</td>
                         {is12th ? (
-                          <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700' }}>{disp(Number(iTermA||0) + Number(totalC||0))}</td>
+                          <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center', fontWeight: '700' }}>{disp(Number(iTermA||0) + Number(totalC||0))}</td>
                         ) : (
                           <>
-                            <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700' }}>{disp(grandTotR)}</td>
-                            <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '700' }}>{isAbsent ? 'AB' : avgMarks}</td>
+                            <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center', fontWeight: '700' }}>{disp(grandTotR)}</td>
+                            <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center', fontWeight: '700' }}>{isAbsent ? 'AB' : avgMarks}</td>
                           </>
                         )}
-                        <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center' }}>{cond ?? '–'}</td>
+                        <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center' }}>{cond ?? '–'}</td>
                       </>
                     )}
                   </tr>
@@ -477,29 +477,29 @@ export default async function ResultPage() {
                 const grade = subject.grade || 'A';
                 return (
                   <tr key={`graded-${idx}`} style={{ backgroundColor: (numericSubjects.length + idx) % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.02)' }}>
-                    <td style={{ border: '1px solid #555', padding: '2px 4px', fontWeight: '600', textTransform: 'uppercase' }}>
+                    <td style={{ border: '1px solid #555', padding: '1.5px 3px', fontWeight: '600', textTransform: 'uppercase' }}>
                       {getSubjectName(sub?.subject_code, sub?.subject_name)}
                     </td>
                     {isCSOrIT ? (
                       <>
-                        <td colSpan={2} style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', color: '#888' }}>–</td>
-                        <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '800', color: '#000', fontSize: '11px' }}>{grade}</td>
-                        <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', color: '#888' }}>–</td>
+                        <td colSpan={2} style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center', color: '#888' }}>–</td>
+                        <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center', fontWeight: '800', color: '#000', fontSize: '10px' }}>{grade}</td>
+                        <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center', color: '#888' }}>–</td>
                       </>
                     ) : (
                       <>
-                        <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', color: '#888' }}>–</td>
-                        {!is12th && <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', color: '#888' }}>–</td>}
-                        <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', color: '#888' }}>–</td>
-                        <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', color: '#888' }}>–</td>
-                        <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', color: '#888' }}>–</td>
+                        <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center', color: '#888' }}>–</td>
+                        {!is12th && <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center', color: '#888' }}>–</td>}
+                        <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center', color: '#888' }}>–</td>
+                        <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center', color: '#888' }}>–</td>
+                        <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center', color: '#888' }}>–</td>
                         {is12th ? (
-                          <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '800', color: '#000', fontSize: '11px' }}>{grade}</td>
+                          <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center', fontWeight: '800', color: '#000', fontSize: '10px' }}>{grade}</td>
                         ) : (
-                          <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', color: '#888' }}>–</td>
+                          <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center', color: '#888' }}>–</td>
                         )}
-                        {!is12th && <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '800', color: '#000', fontSize: '11px' }}>{grade}</td>}
-                        <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', color: '#888' }}>–</td>
+                        {!is12th && <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center', fontWeight: '800', color: '#000', fontSize: '10px' }}>{grade}</td>}
+                        <td style={{ border: '1px solid #555', padding: '1.5px 3px', textAlign: 'center', color: '#888' }}>–</td>
                       </>
                     )}
                   </tr>
@@ -508,34 +508,34 @@ export default async function ResultPage() {
 
               {/* Grand Total Row */}
               <tr style={{ backgroundColor: 'rgba(0,0,0,0.05)', fontWeight: '800' }}>
-                <td style={{ border: '1px solid #555', padding: '3px 4px', textAlign: 'right' }}>
+                <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'right' }}>
                   GRAND TOTAL
                 </td>
                 {isCSOrIT ? (
                   <>
-                    <td colSpan={2} style={{ border: '1px solid #555', padding: '3px 3px', textAlign: 'center' }}></td>
-                    <td style={{ border: '1px solid #555', padding: '3px 3px', textAlign: 'center', fontSize: '11px' }}>
+                    <td colSpan={2} style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center' }}></td>
+                    <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontSize: '9px' }}>
                       <strong>{grandTotal}</strong> / {maxMarksTotal}
                     </td>
                     <td style={{ border: '1px solid #555' }}></td>
                   </>
                 ) : (
                   <>
-                    <td style={{ border: '1px solid #555', padding: '3px 3px', textAlign: 'center' }}></td>
-                    {!is12th && <td style={{ border: '1px solid #555', padding: '3px 3px', textAlign: 'center' }}></td>}
-                    <td style={{ border: '1px solid #555', padding: '3px 3px', textAlign: 'center' }}></td>
-                    <td style={{ border: '1px solid #555', padding: '3px 3px', textAlign: 'center' }}></td>
-                    <td style={{ border: '1px solid #555', padding: '3px 3px', textAlign: 'center' }}></td>
+                    <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center' }}></td>
+                    {!is12th && <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center' }}></td>}
+                    <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center' }}></td>
+                    <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center' }}></td>
+                    <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center' }}></td>
                     {is12th ? (
-                      <td style={{ border: '1px solid #555', padding: '3px 3px', textAlign: 'center', fontSize: '11px' }}>
+                      <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontSize: '9px' }}>
                         <strong>{grandTotal}</strong> / {maxMarksTotal}
                       </td>
                     ) : (
                       <>
-                        <td style={{ border: '1px solid #555', padding: '3px 3px', textAlign: 'center', fontSize: '11px' }}>
+                        <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontSize: '9px' }}>
                           <strong>{grandTotal}</strong> / {maxMarksTotal}
                         </td>
-                        <td style={{ border: '1px solid #555', padding: '3px 3px', textAlign: 'center' }}></td>
+                        <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center' }}></td>
                       </>
                     )}
                     <td style={{ border: '1px solid #555' }}></td>
@@ -544,13 +544,13 @@ export default async function ResultPage() {
               </tr>
               {/* Percentage Row */}
               <tr style={{ backgroundColor: 'rgba(0,0,0,0.05)', fontWeight: '800' }}>
-                <td colSpan={isCSOrIT ? 3 : (is12th ? 5 : 6)} style={{ border: '1px solid #555', padding: '3px 4px', textAlign: 'right', fontWeight: '800', fontSize: '9px', textTransform: 'uppercase' }}>
+                <td colSpan={isCSOrIT ? 3 : (is12th ? 5 : 6)} style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'right', fontWeight: '800', fontSize: '8px', textTransform: 'uppercase' }}>
                   PERCENTAGE (%)
                 </td>
-                <td style={{ border: '1px solid #555', padding: '3px 3px', textAlign: 'center', fontWeight: '900', fontSize: '10px' }}>
+                <td style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center', fontWeight: '900', fontSize: '8.5px' }}>
                   {grandTotalPercentage}%
                 </td>
-                <td colSpan={isCSOrIT ? 1 : (is12th ? 1 : 2)} style={{ border: '1px solid #555', padding: '3px 4px', textAlign: 'center' }}></td>
+                <td colSpan={isCSOrIT ? 1 : (is12th ? 1 : 2)} style={{ border: '1px solid #555', padding: '2px 3px', textAlign: 'center' }}></td>
               </tr>
             </tbody>
               </>
@@ -562,14 +562,14 @@ export default async function ResultPage() {
         {/* ═══════════════════════════════════════════════════
             PROGRESS / RESULT / COLLEGE REOPENS ROW
         ═══════════════════════════════════════════════════ */}
-        <div style={{ padding: '0 8px', marginTop: '4px' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '9px' }}>
+        <div style={{ padding: '0 8px', marginTop: '2px' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '8px' }}>
             <tbody>
               <tr>
-                <td style={{ border: '1px solid #555', padding: '3px 6px', fontWeight: '800', width: '33%' }}>
+                <td style={{ border: '1px solid #555', padding: '2px 5px', fontWeight: '800', width: '33%' }}>
                   PROGRESS :– <span style={{ color: '#8B0000' }}>{summaryData.result_status === 'fail' ? 'NEED IMPROVEMENT' : (summaryData.progress_remark || 'PASS')}</span>
                 </td>
-                <td style={{ border: '1px solid #555', padding: '3px 6px', fontWeight: '800', textAlign: 'center', width: '34%' }}>
+                <td style={{ border: '1px solid #555', padding: '2px 5px', fontWeight: '800', textAlign: 'center', width: '34%' }}>
                   RESULT :–{' '}
                   {(() => {
                     const pct = parseFloat(summaryData.percentage || '0');
@@ -582,7 +582,7 @@ export default async function ResultPage() {
                     );
                   })()}
                 </td>
-                <td style={{ border: '1px solid #555', padding: '3px 6px', fontWeight: '800', textAlign: 'right', width: '33%' }}>
+                <td style={{ border: '1px solid #555', padding: '2px 5px', fontWeight: '800', textAlign: 'right', width: '33%' }}>
                   COLLEGE REOPENS ON :– <span style={{ color: '#8B0000' }}>{collegeReopensOn}</span>
                 </td>
               </tr>
@@ -593,12 +593,12 @@ export default async function ResultPage() {
         {/* ═══════════════════════════════════════════════════
             FOOTER — Signatures + Seal + QR
         ═══════════════════════════════════════════════════ */}
-        <div style={{ padding: '6px 14px 10px', marginTop: '4px' }}>
+        <div style={{ padding: '3px 12px 6px', marginTop: '2px' }}>
           {/* Issue date + note */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '16px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
             <div>
-              <p style={{ fontSize: '8px', color: '#444' }}>Place : {schoolSettings.result_issue_place || 'Thane'}</p>
-              <p style={{ fontSize: '8px', color: '#444' }}>
+              <p style={{ fontSize: '7.5px', color: '#444', margin: '0 0 1px' }}>Place : {schoolSettings.result_issue_place || 'Thane'}</p>
+              <p style={{ fontSize: '7.5px', color: '#444', margin: 0 }}>
                 Date : {schoolSettings.result_issue_date 
                   ? new Date(schoolSettings.result_issue_date).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase()
                   : summaryData.issue_date
@@ -606,52 +606,58 @@ export default async function ResultPage() {
                     : '—'}
               </p>
             </div>
-            <div style={{ fontSize: '8px', color: '#555' }}>
+            <div style={{ fontSize: '7px', color: '#555' }}>
               * In front of marks indicates FAILURE, AB- ABSENT
             </div>
           </div>
 
           {/* 4-column signature row */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: '8px', textAlign: 'center', alignItems: 'end' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: '6px', textAlign: 'center', alignItems: 'end' }}>
             {/* Coordinator */}
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              {classTeacherSig?.image_url && (
-                <img src={classTeacherSig.image_url} alt="Coordinator Signature" style={{ height: '50px', objectFit: 'contain', margin: '0 auto 2px' }} />
+              {classTeacherSig?.image_url ? (
+                <img src={classTeacherSig.image_url} alt="Coordinator Signature" style={{ height: '35px', objectFit: 'contain', margin: '0 auto 1px' }} />
+              ) : (
+                <div style={{ height: '35px', width: '100%' }}></div>
               )}
-              <div style={{ borderTop: '1px solid #000', paddingTop: '3px', marginTop: classTeacherSig?.image_url ? '0' : '40px', width: '100%' }}>
-                <p style={{ fontSize: '9px', fontWeight: '700' }}>Coordinator</p>
+              <div style={{ borderTop: '1px solid #000', paddingTop: '2px', width: '100%' }}>
+                <p style={{ fontSize: '8px', fontWeight: '700', margin: 0 }}>Coordinator</p>
               </div>
             </div>
 
             {/* College Stamp */}
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
               {schoolSeal?.image_url ? (
-                <img src={schoolSeal.image_url} alt="College Stamp" style={{ height: '50px', objectFit: 'contain', margin: '0 auto 2px' }} />
+                <img src={schoolSeal.image_url} alt="College Stamp" style={{ height: '35px', objectFit: 'contain', margin: '0 auto 1px' }} />
               ) : (
-                <div style={{ height: '50px', width: '100%', margin: '0 auto 2px' }}></div>
+                <div style={{ height: '35px', width: '100%', margin: '0 auto 1px' }}></div>
               )}
-              <div style={{ borderTop: '1px solid #000', paddingTop: '3px', width: '100%' }}>
-                <p style={{ fontSize: '9px', fontWeight: '700' }}>College Stamp</p>
+              <div style={{ borderTop: '1px solid #000', paddingTop: '2px', width: '100%' }}>
+                <p style={{ fontSize: '8px', fontWeight: '700', margin: 0 }}>College Stamp</p>
               </div>
             </div>
 
             {/* Chairperson */}
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              {examInchargeSig?.image_url && (
-                <img src={examInchargeSig.image_url} alt="Chairperson Signature" style={{ height: '45px', objectFit: 'contain', margin: '0 auto 2px' }} />
+              {examInchargeSig?.image_url ? (
+                <img src={examInchargeSig.image_url} alt="Chairperson Signature" style={{ height: '35px', objectFit: 'contain', margin: '0 auto 1px' }} />
+              ) : (
+                <div style={{ height: '35px', width: '100%' }}></div>
               )}
-              <div style={{ borderTop: '1px solid #000', paddingTop: '3px', marginTop: examInchargeSig?.image_url ? '0' : '40px', width: '100%' }}>
-                <p style={{ fontSize: '9px', fontWeight: '700' }}>Chairperson</p>
+              <div style={{ borderTop: '1px solid #000', paddingTop: '2px', width: '100%' }}>
+                <p style={{ fontSize: '8px', fontWeight: '700', margin: 0 }}>Chairperson</p>
               </div>
             </div>
 
             {/* Principal */}
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              {principalSig?.image_url && (
-                <img src={principalSig.image_url} alt="Principal Signature" style={{ height: '50px', objectFit: 'contain', margin: '0 auto 2px' }} />
+              {principalSig?.image_url ? (
+                <img src={principalSig.image_url} alt="Principal Signature" style={{ height: '35px', objectFit: 'contain', margin: '0 auto 1px' }} />
+              ) : (
+                <div style={{ height: '35px', width: '100%' }}></div>
               )}
-              <div style={{ borderTop: '1px solid #000', paddingTop: '3px', marginTop: principalSig?.image_url ? '0' : '40px', width: '100%' }}>
-                <p style={{ fontSize: '9px', fontWeight: '700' }}>I/C Principal</p>
+              <div style={{ borderTop: '1px solid #000', paddingTop: '2px', width: '100%' }}>
+                <p style={{ fontSize: '8px', fontWeight: '700', margin: 0 }}>I/C Principal</p>
               </div>
             </div>
           </div>
