@@ -1,8 +1,10 @@
+import { headers } from 'next/headers';
 import { createClient as createSupabaseClient } from '@/lib/supabase/server';
 import { createClient } from '@supabase/supabase-js';
 import { redirect } from 'next/navigation';
 import QRCode from 'react-qr-code';
 import PrintButton from '@/components/admin/PrintButton';
+import { getVerifyUrl } from '@/lib/utils';
 
 const SUBJECT_ORDER = [
   'ENGLISH', 'PHYSICS', 'CHEMISTRY', 'MATHEMATICS', 'BIOLOGY',
@@ -41,6 +43,10 @@ export default async function PrintBatchPage(props: { params: Promise<{ id: stri
 
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect('/');
+
+  const headersList = await headers();
+  const host = headersList.get('x-forwarded-host') || headersList.get('host');
+  const protocol = headersList.get('x-forwarded-proto') || 'https';
 
   const adminSupabase = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -138,7 +144,7 @@ export default async function PrintBatchPage(props: { params: Promise<{ id: stri
           const maxMarksTotal = numericSubjects.length * maxPerSubject;
 
           const resultId = summaryData?.result_id || student?.gr_number || student?.id;
-          const verifyUrl = `${process.env.NEXT_PUBLIC_APP_URL || process.env.NEXT_PUBLIC_BASE_URL || 'https://result-portal-one.vercel.app'}/verify/${resultId}`;
+          const verifyUrl = getVerifyUrl(resultId, host, protocol);
 
           return (
             <div 

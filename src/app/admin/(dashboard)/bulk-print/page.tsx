@@ -1,10 +1,12 @@
 export const dynamic = 'force-dynamic';
 
+import { headers } from 'next/headers';
 import { createClient } from '@supabase/supabase-js';
 import QRCode from 'react-qr-code';
 import PrintButton from '@/components/admin/PrintButton';
 import DownloadPdfButton from '@/components/admin/DownloadPdfButton';
 import DownloadSinglePdfButton from '@/components/admin/DownloadSinglePdfButton';
+import { getVerifyUrl } from '@/lib/utils';
 
 // Subject display order
 const SUBJECT_ORDER = [
@@ -37,7 +39,7 @@ function formatDOB(dob: string): string {
 }
 
 // Renders a single compact marksheet (designed at 210mm width, scaled down externally)
-function Marksheet({ studentData, schoolSettings, classTeacherSig, schoolSeal, examInchargeSig, principalSig }: any) {
+function Marksheet({ studentData, schoolSettings, classTeacherSig, schoolSeal, examInchargeSig, principalSig, host, protocol }: any) {
   const results = studentData.student_results || [];
   const sortedResults = sortSubjects(results);
   const numericSubjects = sortedResults.filter((r: any) => !r.is_graded_only);
@@ -60,7 +62,7 @@ function Marksheet({ studentData, schoolSettings, classTeacherSig, schoolSeal, e
   const percentage = maxMarksTotal > 0 ? ((grandTotal / maxMarksTotal) * 100).toFixed(2) : '0.00';
   const summaryObj = Array.isArray(studentData.result_summary) ? studentData.result_summary[0] : studentData.result_summary;
   const resultId = summaryObj?.result_id || studentData.gr_number || studentData.admission_number || studentData.id;
-  const verifyUrl = `${process.env.NEXT_PUBLIC_BASE_URL || process.env.NEXT_PUBLIC_APP_URL || 'https://result-portal-one.vercel.app'}/verify/${resultId}`;
+  const verifyUrl = getVerifyUrl(resultId, host, protocol);
 
   return (
     <div style={{
@@ -476,7 +478,11 @@ export default async function BulkPrintPage({ searchParams }: { searchParams: Pr
     );
   }
 
-  const marksheetProps = { schoolSettings, classTeacherSig, schoolSeal, examInchargeSig, principalSig };
+  const headersList = await headers();
+  const host = headersList.get('x-forwarded-host') || headersList.get('host');
+  const protocol = headersList.get('x-forwarded-proto') || 'https';
+
+  const marksheetProps = { schoolSettings, classTeacherSig, schoolSeal, examInchargeSig, principalSig, host, protocol };
 
   return (
     <div style={{ background: '#e5e7eb', minHeight: '100vh' }}>

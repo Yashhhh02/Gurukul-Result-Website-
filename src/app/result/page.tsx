@@ -1,4 +1,4 @@
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { decrypt } from '@/lib/auth';
 export const dynamic = 'force-dynamic';
@@ -7,6 +7,7 @@ import { createClient } from '@supabase/supabase-js';
 import QRCode from 'react-qr-code';
 import PrintActionBar from '@/components/result/PrintActionBar';
 import AntiInspect from '@/components/AntiInspect';
+import { getVerifyUrl } from '@/lib/utils';
 
 // Maharashtra HSC — subject display order for marksheet
 const SUBJECT_ORDER = [
@@ -193,8 +194,12 @@ export default async function ResultPage() {
   const classTeacherSig = signatures.find(s => s.signature_type === 'class_teacher');
   const schoolSeal      = signatures.find(s => s.signature_type === 'school_seal');
 
+  const headersList     = await headers();
+  const host            = headersList.get('x-forwarded-host') || headersList.get('host');
+  const protocol        = headersList.get('x-forwarded-proto') || 'https';
+
   const resultId = summaryData?.result_id || studentData?.gr_number || studentData?.id;
-  const verifyUrl = `${process.env.NEXT_PUBLIC_APP_URL || process.env.NEXT_PUBLIC_BASE_URL || 'https://result-portal-one.vercel.app'}/verify/${resultId}`;
+  const verifyUrl = getVerifyUrl(resultId, host, protocol);
 
   return (
     <div className="min-h-screen bg-gray-100 py-4 px-2 print:py-0 print:px-0 flex flex-col items-center" style={{ fontFamily: 'Arial, Helvetica, sans-serif', fontSize: '10px' }}>
