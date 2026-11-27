@@ -61,7 +61,7 @@ function Marksheet({ studentData, schoolSettings, classTeacherSig, schoolSeal, e
   const maxMarksTotal = numericSubjects.length * maxMarksNumeric;
   const percentage = maxMarksTotal > 0 ? ((grandTotal / maxMarksTotal) * 100).toFixed(2) : '0.00';
   const summaryObj = Array.isArray(studentData.result_summary) ? studentData.result_summary[0] : studentData.result_summary;
-  const resultId = summaryObj?.result_id || studentData.gr_number || studentData.admission_number || studentData.id;
+  const resultId = summaryObj?.id || studentData?.id || summaryObj?.result_id || studentData?.gr_number || studentData?.admission_number;
   const verifyUrl = getVerifyUrl(resultId, host, protocol);
 
   return (

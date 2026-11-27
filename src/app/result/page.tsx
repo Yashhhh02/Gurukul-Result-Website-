@@ -198,7 +198,7 @@ export default async function ResultPage() {
   const host            = headersList.get('x-forwarded-host') || headersList.get('host');
   const protocol        = headersList.get('x-forwarded-proto') || 'https';
 
-  const resultId = summaryData?.result_id || studentData?.gr_number || studentData?.id;
+  const resultId = summaryData?.id || studentData?.id || summaryData?.result_id || studentData?.gr_number;
   const verifyUrl = getVerifyUrl(resultId, host, protocol);
 
   return (

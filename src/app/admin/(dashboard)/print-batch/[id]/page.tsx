@@ -143,7 +143,7 @@ export default async function PrintBatchPage(props: { params: Promise<{ id: stri
           const maxPerSubject = isCSOrIT ? 100 : (is12th ? 100 : 200);
           const maxMarksTotal = numericSubjects.length * maxPerSubject;
 
-          const resultId = summaryData?.result_id || student?.gr_number || student?.id;
+          const resultId = summaryData?.id || student?.id || summaryData?.result_id || student?.gr_number;
           const verifyUrl = getVerifyUrl(resultId, host, protocol);
 
           return (

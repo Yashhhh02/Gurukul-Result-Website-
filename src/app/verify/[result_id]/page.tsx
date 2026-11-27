@@ -24,67 +24,33 @@ export default async function VerifyPage({ params }: { params: Promise<{ result_
   let student: any = null;
 
   try {
-    // 1. Try finding in result_summary directly by result_id, id, or student_id
-    const { data: directSummary } = await supabaseAdmin
-      .from('result_summary')
-      .select('*, students(*)')
-      .or(`result_id.eq.${targetId},id.eq.${targetId},student_id.eq.${targetId}`)
-      .limit(1)
-      .maybeSingle();
+    // 1. Check if targetId is a UUID (Primary secure unguessable verification)
+    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(targetId);
 
-    if (directSummary && directSummary.students) {
-      summary = directSummary;
-      student = directSummary.students;
-    }
-
-    // 2. If not found, try searching by student gr_number, admission_number, unique_id, or roll_number
-    if (!summary) {
-      const { data: matchedStudents } = await supabaseAdmin
-        .from('students')
-        .select('*, result_summary(*)')
-        .or(`gr_number.eq.${targetId},admission_number.eq.${targetId},unique_id.eq.${targetId},roll_number.eq.${targetId}`)
-        .limit(1);
-
-      if (matchedStudents && matchedStudents.length > 0) {
-        const st = matchedStudents[0];
-        student = st;
-        if (st.result_summary && st.result_summary.length > 0) {
-          summary = st.result_summary[0];
-        }
-      }
-    }
-
-    // 3. Flexible normalized fallback search across all students/results if exact match missed
-    if (!summary) {
-      const normTarget = normalize(targetId);
-      const { data: allSummaries } = await supabaseAdmin
+    if (isUuid) {
+      const { data: directSummary } = await supabaseAdmin
         .from('result_summary')
-        .select('*, students(*)');
+        .select('*, students(*)')
+        .or(`id.eq.${targetId},student_id.eq.${targetId}`)
+        .limit(1)
+        .maybeSingle();
 
-      if (allSummaries) {
-        for (const item of allSummaries) {
-          const st = item.students;
-          if (!st) continue;
-          
-          const normResId = normalize(item.result_id);
-          const normGr = normalize(st.gr_number);
-          const normAdm = normalize(st.admission_number);
-          const normUniq = normalize(st.unique_id);
-          const normRoll = normalize(st.roll_number);
+      if (directSummary && directSummary.students) {
+        summary = directSummary;
+        student = directSummary.students;
+      }
+    } else {
+      // 2. Strict exact match on result_id ONLY (No loose searches on GR or Roll Numbers)
+      const { data: directSummary } = await supabaseAdmin
+        .from('result_summary')
+        .select('*, students(*)')
+        .eq('result_id', targetId)
+        .limit(1)
+        .maybeSingle();
 
-          if (
-            normResId === normTarget ||
-            normGr === normTarget ||
-            normAdm === normTarget ||
-            normUniq === normTarget ||
-            normRoll === normTarget ||
-            (normTarget.length >= 3 && (normResId.includes(normTarget) || normGr.includes(normTarget) || normAdm.includes(normTarget)))
-          ) {
-            summary = item;
-            student = st;
-            break;
-          }
-        }
+      if (directSummary && directSummary.students) {
+        summary = directSummary;
+        student = directSummary.students;
       }
     }
 
